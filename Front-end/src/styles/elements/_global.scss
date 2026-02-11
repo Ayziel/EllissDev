@@ -1,0 +1,12 @@
+@use "../settings/color" as *;
+
+body {
+    background-color: $background-color;
+    font-size: 10px;
+    height: -webkit-fill-available;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: -webkit-fill-available;
+}

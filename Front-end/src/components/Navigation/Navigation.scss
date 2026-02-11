@@ -1,0 +1,192 @@
+@use "../../styles/settings/spacing" as *;
+@use "../../styles/settings/color" as *;
+@use "../../styles/tools/mixins" as *;
+
+.navigation {
+    background-color: $background-navigation;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    width: 120px;
+    height: 100%;
+    justify-content: space-between;
+    z-index: 9999999;
+
+    @include mobile {
+        display: none;
+    }
+
+    a {
+        color: $secondary-color;
+    }
+
+    &__logo-container {
+        background-color: $black;
+        padding: 20px 15px;
+    }
+
+    &__logo {
+        width: 100%;
+    }
+
+    &__title {
+        color: $gray;
+        font-family: "ZCOOL KuaiLe", cursive;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    &__text-list {
+        margin-top: 30px;
+    }
+
+    &__text {
+        padding: 15px 10px;
+        text-align: center;
+        border-top: 0.5px solid $background-color;
+        font-family: "Source Code Pro", monospace;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: 0.25s;
+        color: $gray;
+
+        &:last-child {
+            border-bottom: 0.5px solid $background-color;
+        }
+
+        &:hover {
+            color: $primary-color;
+            cursor: pointer;
+        }
+    }
+
+    &__icon-list {
+        margin: 30px 0 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10%;
+        transition: 0.25s;
+    }
+
+    &__icon {
+        font-size: 1rem;
+
+        &:hover {
+            color: $primary-color;
+            cursor: pointer;
+        }
+    }
+}
+
+// Mobile Navigation
+.navigation-sp {
+    width: 100%;
+    z-index: 999;
+    height: 10px;
+    display: none;
+
+    @include mobile {
+        display: block;
+    }
+
+    &__button {
+        background-color: black;
+        height: 50px;
+        width: 50px;
+        position: fixed;
+        right: 0;
+        top: 0;
+        z-index: 9999;
+        margin: 10px;
+        border-radius: 5px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 5px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgb(75, 72, 72);
+        }
+    }
+
+    &__button-line-one {
+        width: 90%;
+        height: 3px;
+        background-color: rgb(255, 255, 255);
+        transition: 0.3s;
+    }
+
+    &__button-line-two {
+        width: 90%;
+        height: 3px;
+        background-color: rgb(255, 255, 255);
+        transition: 0.3s;
+    }
+
+    &__button-line-three {
+        width: 90%;
+        height: 3px;
+        background-color: rgb(255, 255, 255);
+        transition: 0.3s;
+    }
+
+    // Active state for button (X shape)
+    &__button.active &__button-line-one {
+        transform: rotate(45deg) translate(5px, 14px);
+    }
+
+    &__button.active &__button-line-two {
+        opacity: 0;
+    }
+
+    &__button.active &__button-line-three {
+        transform: rotate(-45deg) translate(5px, -14px);
+    }
+
+
+    &__text-list {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        opacity: 90%;
+        z-index: 999;
+        transition: .25s;
+        transform: translateY(-100%);
+        position: fixed;
+        height: 100dvh;
+        height: -webkit-fill-available;
+
+        &.open {
+            transform: translateY(0%);
+        }
+    }
+
+    &__text {
+        padding: 15px 10px;
+        text-align: center;
+        border-top: 3px solid $background-color;
+        font-family: "Source Code Pro", monospace;
+        font-size: 2rem;
+        font-weight: 600;
+        transition: 0.25s;
+        width: 100%;
+        color: $gray;
+
+        &:last-child {
+            border-bottom: 3px solid $background-color;
+        }
+
+        &:hover {
+            color: $primary-color;
+            cursor: pointer;
+        }
+    }
+}

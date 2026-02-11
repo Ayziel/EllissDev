@@ -1,0 +1,18 @@
+// Global styles only — component-specific styles live in their own .module.scss files
+
+// Settings (variables)
+@use "./settings/color";
+@use "./settings/font-family";
+@use "./settings/spacing";
+
+// Generic (reset)
+@use "./generic/reset";
+
+// Elements (base HTML)
+@use "./elements/global";
+
+// Tools (animations — global keyframes)
+@use "./tools/animations";
+
+// Trumps (utility classes)
+@use "./trumps/fixed";
